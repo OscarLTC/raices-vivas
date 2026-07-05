@@ -1,26 +1,103 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #fbf4e9;
+  --ink: #2a1a12;
+  --accent: #c0362c;
+  --muted: #5a4636;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+.rv-serif {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+/* Tarjeta de producto con hover (equivalente al style-hover del prototipo). */
+.rv-card {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.rv-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 40px -18px rgba(42, 26, 18, 0.35);
+}
+
+/* Segunda foto (en uso) que aparece al pasar el mouse sobre la tarjeta. */
+.rv-card-alt {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.rv-card:hover .rv-card-alt {
+  opacity: 1;
+}
+
+.rv-meet {
+  transition: box-shadow 0.25s ease;
+}
+.rv-meet:hover {
+  box-shadow: 0 22px 44px -18px rgba(42, 26, 18, 0.45);
+}
+
+@keyframes rvUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Colapsa las grillas de dos columnas en pantallas angostas. */
+@media (max-width: 760px) {
+  .rv-hero-grid,
+  .rv-two-col {
+    grid-template-columns: 1fr !important;
+  }
+  /* En móvil la columna de la foto deja de ser fija (evita que se monte
+     sobre el contenido al hacer scroll). */
+  .rv-sticky-col {
+    position: static !important;
+    top: auto !important;
+  }
+}
+
+/* Grillas de formularios/paneles que se apilan en pantallas chicas. */
+@media (max-width: 640px) {
+  .rv-stack {
+    grid-template-columns: 1fr !important;
+  }
+  .rv-hide-sm {
+    display: none !important;
+  }
+}
+
+/* Enlaces de nav secundarios: se ocultan en móvil (queda logo + idioma). */
+@media (max-width: 560px) {
+  .rv-nav-links {
+    display: none !important;
+  }
 }

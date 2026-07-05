@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:#F3E7D2}
+  ::selection{background:var(--accent,#C0362C);color:#fff}
+  @keyframes rvUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+  @keyframes rvIn{from{opacity:0}to{opacity:1}}
+  @keyframes rvWeave{from{background-position:0 0}to{background-position:120px 120px}}
+</style>
+</helmet>
+<div style="{{ accentVar }}">
+<div style="font-family:'Hanken Grotesk',sans-serif;background:#FBF4E9;color:#2A1A12;min-height:100vh;overflow-x:hidden">
+
+  <header style="position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:16px clamp(20px,5vw,64px);background:rgba(251,244,233,0.86);backdrop-filter:blur(10px);border-bottom:1px solid rgba(42,26,18,0.1)">
+    <div onClick="{{ goHome }}" style="display:flex;align-items:center;gap:12px;cursor:pointer">
+      <svg width="30" height="30" viewBox="0 0 60 60" style="flex:none"><rect width="60" height="60" rx="6" fill="var(--accent,#C0362C)"/><path d="M30 9 L51 30 L30 51 L9 30 Z" fill="none" stroke="#F7D45B" stroke-width="3.5"/><path d="M30 19 L41 30 L30 41 L19 30 Z" fill="#F7D45B" opacity="0.55"/><path d="M30 26 L34 30 L30 34 L26 30 Z" fill="#fff"/></svg>
+      <div style="line-height:1">
+        <div style="font-family:'DM Serif Display',serif;font-size:21px;letter-spacing:0.2px">Raíces Vivas</div>
+        <div style="font-size:9.5px;letter-spacing:3px;text-transform:uppercase;color:#9A6A4A;margin-top:2px">Perú · Hecho a mano</div>
+      </div>
+    </div>
+    <nav style="display:flex;align-items:center;gap:22px">
+      <span onClick="{{ goHome }}" style="cursor:pointer;font-size:14px;font-weight:600;color:#5A4636">{{ t.navCat }}</span>
+      <span onClick="{{ scrollMission }}" style="cursor:pointer;font-size:14px;font-weight:600;color:#5A4636">{{ t.navAbout }}</span>
+      <div style="display:flex;align-items:center;border:1px solid rgba(42,26,18,0.18);border-radius:999px;overflow:hidden">
+        <button onClick="{{ langEs }}" style="{{ esBtn }}">ES</button>
+        <button onClick="{{ langEn }}" style="{{ enBtn }}">EN</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===================== HOME ===================== -->
+  <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+  <main>
+    <!-- HERO -->
+    <section style="position:relative;padding:clamp(48px,8vw,96px) clamp(20px,5vw,64px) clamp(40px,6vw,72px);overflow:hidden">
+      <div style="position:absolute;inset:0;opacity:0.16;background-image:var(--weaveBg);background-size:104px 104px;mask-image:radial-gradient(120% 90% at 75% 30%,#000,transparent 75%)"></div>
+      <div style="position:relative;max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.15fr 0.85fr;gap:clamp(28px,5vw,64px);align-items:center">
+        <div>
+          <div style="display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--accent,#C0362C);margin-bottom:22px">
+            <span style="width:26px;height:2px;background:var(--accent,#C0362C);display:block"></span>{{ t.kicker }}
+          </div>
+          <h1 style="font-family:'DM Serif Display',serif;font-size:clamp(40px,6.4vw,76px);line-height:1.02;margin:0 0 22px;letter-spacing:-0.5px;text-wrap:balance">{{ t.heroTitle }}</h1>
+          <p style="font-size:clamp(16px,1.5vw,19px);line-height:1.6;color:#5A4636;max-width:30em;margin:0 0 32px">{{ t.heroBody }}</p>
+          <button onClick="{{ scrollToCat }}" style="display:inline-flex;align-items:center;gap:10px;background:var(--accent,#C0362C);color:#fff;border:none;padding:15px 26px;border-radius:999px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 8px 22px rgba(192,54,44,0.28)">{{ t.heroCta }}<span style="font-size:18px">→</span></button>
+        </div>
+        <div style="position:relative">
+          <div style="aspect-ratio:4/5;border-radius:14px;background-color:#22386b;background-image:var(--heroSwatch);background-size:64px 64px;box-shadow:0 24px 50px -16px rgba(42,26,18,0.4);border:6px solid #fff;transform:rotate(-2.2deg)"></div>
+          <div style="position:absolute;-right:0;bottom:-22px;right:-14px;background:#fff;border-radius:12px;padding:14px 18px;box-shadow:0 14px 30px -10px rgba(42,26,18,0.3);transform:rotate(1.5deg)">
+            <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#9A6A4A">{{ t.heroChipK }}</div>
+            <div style="font-family:'DM Serif Display',serif;font-size:24px;color:var(--accent,#C0362C);line-height:1">7 <span style="font-size:14px;color:#2A1A12;font-family:'Hanken Grotesk'">{{ t.heroChipV }}</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MISSION -->
+    <section id="rv-mission" style="background:#2A1A12;color:#FBF4E9;padding:clamp(48px,7vw,86px) clamp(20px,5vw,64px)">
+      <div style="max-width:1000px;margin:0 auto;display:grid;grid-template-columns:auto 1fr;gap:clamp(28px,5vw,60px);align-items:start">
+        <div style="font-size:12px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#E8B23A;white-space:nowrap;padding-top:10px">{{ t.missionK }}</div>
+        <div>
+          <h2 style="font-family:'DM Serif Display',serif;font-size:clamp(28px,3.6vw,46px);line-height:1.1;margin:0 0 20px;text-wrap:balance">{{ t.missionT }}</h2>
+          <p style="font-size:clamp(15px,1.4vw,18px);line-height:1.65;color:rgba(251,244,233,0.75);max-width:42em;margin:0">{{ t.missionB }}</p>
+          <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:30px">
+            <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:rgba(251,244,233,0.9)"><span style="color:#7DB89A;font-size:18px">✓</span>{{ t.m1 }}</div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:rgba(251,244,233,0.9)"><span style="color:#7DB89A;font-size:18px">✓</span>{{ t.m2 }}</div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:rgba(251,244,233,0.9)"><span style="color:#7DB89A;font-size:18px">✓</span>{{ t.m3 }}</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATALOG -->
+    <section id="rv-cat" style="max-width:1240px;margin:0 auto;padding:clamp(48px,7vw,80px) clamp(20px,5vw,64px)">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:14px">
+        <div>
+          <div style="font-size:12px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--accent,#C0362C);margin-bottom:10px">{{ t.gridK }}</div>
+          <h2 style="font-family:'DM Serif Display',serif;font-size:clamp(30px,4vw,50px);line-height:1;margin:0">{{ t.gridT }}</h2>
+        </div>
+        <p style="font-size:15px;color:#7A6A5C;max-width:24em;margin:0 0 6px">{{ t.gridB }}</p>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 34px">
+        <sc-for list="{{ chips }}" as="c" hint-placeholder-count="6">
+          <button onClick="{{ c.onClick }}" style="{{ c.style }}">{{ c.label }}</button>
+        </sc-for>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(264px,1fr));gap:clamp(18px,2vw,30px)">
+        <sc-for list="{{ products }}" as="p" hint-placeholder-count="8">
+          <article onClick="{{ p.open }}" style="cursor:pointer;background:#fff;border-radius:14px;overflow:hidden;border:1px solid rgba(42,26,18,0.08);box-shadow:0 2px 0 rgba(42,26,18,0.04);transition:transform .25s ease,box-shadow .25s ease" style-hover="transform:translateY(-6px);box-shadow:0 22px 40px -18px rgba(42,26,18,0.35)">
+            <div style="{{ p.imgStyle }}">
+              <span style="position:absolute;top:12px;left:12px;background:rgba(251,244,233,0.94);color:#2A1A12;font-size:11px;font-weight:700;letter-spacing:0.5px;padding:5px 11px;border-radius:999px;text-transform:uppercase">{{ p.cat }}</span>
+            </div>
+            <div style="padding:18px 18px 20px">
+              <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:#9A6A4A;font-weight:600;margin-bottom:7px"><span style="width:5px;height:5px;border-radius:50%;background:var(--accent,#C0362C)"></span>{{ p.region }}</div>
+              <h3 style="font-family:'DM Serif Display',serif;font-size:22px;line-height:1.1;margin:0 0 9px">{{ p.name }}</h3>
+              <p style="font-size:13.5px;line-height:1.55;color:#6A5848;margin:0 0 16px">{{ p.blurb }}</p>
+              <div style="display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(42,26,18,0.08);padding-top:14px">
+                <span style="font-weight:800;font-size:16px">{{ p.price }}</span>
+                <span style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--accent,#C0362C)">{{ t.cardCta }} →</span>
+              </div>
+            </div>
+          </article>
+        </sc-for>
+      </div>
+    </section>
+  </main>
+  </sc-if>
+
+  <!-- ===================== PRODUCT DETAIL ===================== -->
+  <sc-if value="{{ isProduct }}" hint-placeholder-val="{{ true }}">
+  <main>
+    <div style="max-width:1200px;margin:0 auto;padding:24px clamp(20px,5vw,64px) 0">
+      <button onClick="{{ goHome }}" style="display:inline-flex;align-items:center;gap:8px;background:none;border:none;font-family:inherit;font-size:14px;font-weight:600;color:#7A6A5C;cursor:pointer;padding:8px 0">← {{ t.back }}</button>
+    </div>
+    <section style="max-width:1200px;margin:0 auto;padding:14px clamp(20px,5vw,64px) clamp(40px,6vw,70px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,4vw,60px);align-items:start">
+      <div style="position:sticky;top:84px">
+        <div style="{{ product.imgStyle }}"></div>
+        <div style="display:flex;gap:10px;margin-top:14px">
+          <div style="{{ product.swatch1 }}"></div>
+          <div style="{{ product.swatch2 }}"></div>
+          <div style="flex:1;display:flex;align-items:center;font-size:12px;color:#9A6A4A;line-height:1.3">{{ t.swatchNote }}</div>
+        </div>
+      </div>
+
+      <div>
+        <div style="display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent,#C0362C);margin-bottom:14px">{{ product.cat }}</div>
+        <h1 style="font-family:'DM Serif Display',serif;font-size:clamp(34px,4.6vw,56px);line-height:1.04;margin:0 0 18px;text-wrap:balance">{{ product.name }}</h1>
+        <p style="font-size:17px;line-height:1.6;color:#5A4636;margin:0 0 26px">{{ product.blurb }}</p>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(42,26,18,0.1);border:1px solid rgba(42,26,18,0.1);border-radius:12px;overflow:hidden;margin-bottom:28px">
+          <div style="background:#fff;padding:15px 18px">
+            <div style="font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:#9A6A4A;margin-bottom:5px">{{ t.lblRegion }}</div>
+            <div style="font-size:15px;font-weight:700">{{ product.region }}</div>
+          </div>
+          <div style="background:#fff;padding:15px 18px">
+            <div style="font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:#9A6A4A;margin-bottom:5px">{{ t.priceRef }}</div>
+            <div style="font-size:15px;font-weight:700">{{ product.price }}</div>
+          </div>
+          <div style="background:#fff;padding:15px 18px;grid-column:span 2">
+            <div style="font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:#9A6A4A;margin-bottom:5px">{{ t.lblMat }}</div>
+            <div style="font-size:15px;font-weight:600;color:#3A2A1E">{{ product.materials }}</div>
+          </div>
+        </div>
+
+        <div style="margin-bottom:24px">
+          <h3 style="font-family:'DM Serif Display',serif;font-size:21px;margin:0 0 8px;color:#2A1A12">{{ t.secTradition }}</h3>
+          <p style="font-size:15px;line-height:1.65;color:#5A4636;margin:0">{{ product.tradition }}</p>
+        </div>
+        <div style="margin-bottom:30px">
+          <h3 style="font-family:'DM Serif Display',serif;font-size:21px;margin:0 0 8px;color:#2A1A12">{{ t.secTechnique }}</h3>
+          <p style="font-size:15px;line-height:1.65;color:#5A4636;margin:0">{{ product.technique }}</p>
+        </div>
+
+        <!-- WHATSAPP CTA -->
+        <div style="background:#2A1A12;border-radius:16px;padding:22px 24px;color:#FBF4E9">
+          <div style="font-family:'DM Serif Display',serif;font-size:19px;margin-bottom:4px">{{ t.ctaTitle }}</div>
+          <p style="font-size:13.5px;color:rgba(251,244,233,0.7);margin:0 0 16px">{{ t.contactNote }}</p>
+          <a href="{{ product.wa }}" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:11px;background:#25D366;color:#0A2E17;text-decoration:none;padding:15px;border-radius:999px;font-weight:800;font-size:16px">
+            <svg viewBox="0 0 32 32" width="22" height="22" fill="currentColor" style="flex:none"><path d="M16 3C9 3 3.5 8.5 3.5 15.5c0 2.3.6 4.4 1.7 6.3L3 29l7.4-2.1c1.8 1 3.9 1.5 6 1.5 7 0 12.5-5.5 12.5-12.5S23 3 16 3zm0 22.7c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-4.4 1.2 1.2-4.3-.3-.4a10 10 0 01-1.6-5.5C5.2 9.6 10 5 16 5s10.8 4.6 10.8 10.5S22 25.7 16 25.7zm5.9-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-2-1.8-2.3-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.1 4.6.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z"/></svg>
+            {{ t.contact }}
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- MEET THE ARTISAN -->
+    <section style="background:#F3E7D2;padding:clamp(40px,6vw,72px) clamp(20px,5vw,64px)">
+      <div style="max-width:1000px;margin:0 auto">
+        <div style="font-size:12px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--accent,#C0362C);margin-bottom:22px">{{ t.meetK }}</div>
+        <div onClick="{{ product.openArtisan }}" style="cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;gap:clamp(20px,3vw,34px);align-items:center;background:#fff;border-radius:18px;padding:clamp(20px,3vw,30px);box-shadow:0 14px 34px -20px rgba(42,26,18,0.4)" style-hover="box-shadow:0 22px 44px -18px rgba(42,26,18,0.45)">
+          <div style="{{ product.artisanImg }}"></div>
+          <div>
+            <div style="font-size:12px;color:#9A6A4A;font-weight:600;margin-bottom:5px">{{ product.artisanRole }} · {{ product.artisanRegion }}</div>
+            <h3 style="font-family:'DM Serif Display',serif;font-size:clamp(24px,3vw,34px);margin:0 0 10px;line-height:1.05">{{ product.artisanName }}</h3>
+            <p style="font-size:15px;line-height:1.6;color:#5A4636;margin:0 0 14px;max-width:40em">{{ product.artisanIntro }}</p>
+            <span style="display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--accent,#C0362C)">{{ t.meetCta }} →</span>
+          </div>
+          <div style="font-size:54px;color:rgba(42,26,18,0.12);font-family:'DM Serif Display',serif;align-self:flex-start">“</div>
+        </div>
+      </div>
+    </section>
+  </main>
+  </sc-if>
+
+  <!-- ===================== ARTISAN ===================== -->
+  <sc-if value="{{ isArtisan }}" hint-placeholder-val="{{ true }}">
+  <main>
+    <div style="max-width:1100px;margin:0 auto;padding:24px clamp(20px,5vw,64px) 0">
+      <button onClick="{{ artisanBack }}" style="display:inline-flex;align-items:center;gap:8px;background:none;border:none;font-family:inherit;font-size:14px;font-weight:600;color:#7A6A5C;cursor:pointer;padding:8px 0">← {{ t.backPiece }}</button>
+    </div>
+
+    <section style="max-width:1100px;margin:0 auto;padding:14px clamp(20px,5vw,64px) clamp(36px,5vw,56px);display:grid;grid-template-columns:0.9fr 1.1fr;gap:clamp(28px,4vw,56px);align-items:center">
+      <div style="{{ artisan.img }}"></div>
+      <div>
+        <div style="display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent,#C0362C);margin-bottom:14px"><span style="width:24px;height:2px;background:var(--accent,#C0362C)"></span>{{ artisan.role }}</div>
+        <h1 style="font-family:'DM Serif Display',serif;font-size:clamp(38px,5vw,62px);line-height:1;margin:0 0 12px">{{ artisan.name }}</h1>
+        <div style="display:flex;align-items:center;gap:8px;font-size:15px;color:#7A6A5C;margin-bottom:22px"><span style="color:var(--accent,#C0362C)">◆</span>{{ artisan.region }}</div>
+        <p style="font-family:'DM Serif Display',serif;font-style:italic;font-size:clamp(19px,2.2vw,26px);line-height:1.35;color:#2A1A12;margin:0;text-wrap:balance">“{{ artisan.quote }}”</p>
+      </div>
+    </section>
+
+    <section style="background:#2A1A12;color:#FBF4E9;padding:clamp(40px,6vw,72px) clamp(20px,5vw,64px)">
+      <div style="max-width:920px;margin:0 auto;display:grid;gap:36px">
+        <div style="display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,4vw,48px);align-items:start">
+          <div style="font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#E8B23A;white-space:nowrap;padding-top:6px">{{ t.aStory }}</div>
+          <p style="font-size:clamp(15px,1.4vw,18px);line-height:1.7;color:rgba(251,244,233,0.85);margin:0">{{ artisan.story }}</p>
+        </div>
+        <div style="height:1px;background:rgba(251,244,233,0.14)"></div>
+        <div style="display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,4vw,48px);align-items:start">
+          <div style="font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#E8B23A;white-space:nowrap;padding-top:6px">{{ t.secInspiration }}</div>
+          <p style="font-size:clamp(15px,1.4vw,18px);line-height:1.7;color:rgba(251,244,233,0.85);margin:0">{{ artisan.inspiration }}</p>
+        </div>
+        <div style="height:1px;background:rgba(251,244,233,0.14)"></div>
+        <div style="display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,4vw,48px);align-items:start">
+          <div style="font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#E8B23A;white-space:nowrap;padding-top:6px">{{ t.secValue }}</div>
+          <p style="font-size:clamp(15px,1.4vw,18px);line-height:1.7;color:rgba(251,244,233,0.85);margin:0">{{ artisan.value }}</p>
+        </div>
+        <a href="{{ artisan.wa }}" target="_blank" style="justify-self:start;display:inline-flex;align-items:center;gap:11px;background:#25D366;color:#0A2E17;text-decoration:none;padding:15px 26px;border-radius:999px;font-weight:800;font-size:16px;margin-top:4px">
+          <svg viewBox="0 0 32 32" width="22" height="22" fill="currentColor" style="flex:none"><path d="M16 3C9 3 3.5 8.5 3.5 15.5c0 2.3.6 4.4 1.7 6.3L3 29l7.4-2.1c1.8 1 3.9 1.5 6 1.5 7 0 12.5-5.5 12.5-12.5S23 3 16 3zm5.9 15c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-2-1.8-2.3-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.1 4.6.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.4.2-1.5z"/></svg>
+          {{ t.contactArtisan }}
+        </a>
+      </div>
+    </section>
+
+    <section style="max-width:1240px;margin:0 auto;padding:clamp(40px,6vw,70px) clamp(20px,5vw,64px)">
+      <h2 style="font-family:'DM Serif Display',serif;font-size:clamp(26px,3.4vw,40px);margin:0 0 26px">{{ t.aProducts }}</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:24px">
+        <sc-for list="{{ artisan.products }}" as="p" hint-placeholder-count="2">
+          <article onClick="{{ p.open }}" style="cursor:pointer;background:#fff;border-radius:14px;overflow:hidden;border:1px solid rgba(42,26,18,0.08);transition:transform .25s ease,box-shadow .25s ease" style-hover="transform:translateY(-6px);box-shadow:0 22px 40px -18px rgba(42,26,18,0.35)">
+            <div style="{{ p.imgStyle }}"></div>
+            <div style="padding:16px 18px 18px">
+              <h3 style="font-family:'DM Serif Display',serif;font-size:20px;margin:0 0 8px">{{ p.name }}</h3>
+              <div style="display:flex;align-items:center;justify-content:space-between"><span style="font-weight:800;font-size:15px">{{ p.price }}</span><span style="font-size:13px;font-weight:700;color:var(--accent,#C0362C)">{{ t.cardCta }} →</span></div>
+            </div>
+          </article>
+        </sc-for>
+      </div>
+    </section>
+  </main>
+  </sc-if>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer style="background:#1E120B;color:#FBF4E9;padding:clamp(44px,6vw,72px) clamp(20px,5vw,64px)">
+    <div style="max-width:1000px;margin:0 auto;text-align:center">
+      <svg width="38" height="38" viewBox="0 0 60 60" style="margin-bottom:20px"><path d="M30 4 L56 30 L30 56 L4 30 Z" fill="none" stroke="#E8B23A" stroke-width="3"/><path d="M30 16 L44 30 L30 44 L16 30 Z" fill="#E8B23A" opacity="0.45"/><path d="M30 25 L35 30 L30 35 L25 30 Z" fill="var(--accent,#C0362C)"/></svg>
+      <h2 style="font-family:'DM Serif Display',serif;font-size:clamp(24px,3.4vw,40px);line-height:1.15;margin:0 auto 18px;max-width:18em;text-wrap:balance">{{ t.footerT }}</h2>
+      <p style="font-size:13px;letter-spacing:1px;color:rgba(251,244,233,0.5);margin:0">{{ t.footerB }}</p>
+    </div>
+  </footer>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:900},&quot;whatsappNumber&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;51963936718&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contacto&quot;},&quot;defaultLang&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;es&quot;,&quot;options&quot;:[&quot;es&quot;,&quot;en&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Idioma&quot;},&quot;primary&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#C0362C&quot;,&quot;options&quot;:[&quot;#C0362C&quot;,&quot;#B5347A&quot;,&quot;#2E4A7D&quot;,&quot;#1E7D5A&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Marca&quot;}}">
+class Component extends DCLogic {
+  state = { view:'home', pid:'p1', aid:null, filter:'all', lang:null };
+
+  motif(type, c){
+    const a=c[0], b=c[1], d=c[2];
+    let inner='';
+    if(type==='rombos'){
+      inner="<path d='M30 4 L56 30 L30 56 L4 30 Z' fill='none' stroke='"+b+"' stroke-width='3'/><path d='M30 14 L46 30 L30 46 L14 30 Z' fill='"+b+"' opacity='0.42'/><path d='M30 25 L35 30 L30 35 L25 30 Z' fill='"+d+"'/>";
+    } else if(type==='olas'){
+      inner="<path d='M0 15 L15 3 L30 15 L45 3 L60 15' fill='none' stroke='"+b+"' stroke-width='3'/><path d='M0 45 L15 33 L30 45 L45 33 L60 45' fill='none' stroke='"+d+"' stroke-width='3' opacity='0.85'/><circle cx='30' cy='30' r='2.6' fill='"+d+"'/>";
+    } else {
+      inner="<path d='M7 53 V30 H30 V7' fill='none' stroke='"+b+"' stroke-width='4'/><path d='M30 53 V42 H42 V30 H53' fill='none' stroke='"+d+"' stroke-width='4' opacity='0.85'/>";
+    }
+    const svg="<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'><rect width='60' height='60' fill='"+a+"'/>"+inner+"</svg>";
+    return "url(\"data:image/svg+xml,"+encodeURIComponent(svg)+"\")";
+  }
+
+  P = [
+    { id:'p1', cat:'textil', motif:'rombos', pal:['#22386b','#5d77b0','#E8B23A'], price:'S/ 420', art:'flor',
+      name:{es:'Manto Wayta',en:'Wayta Mantle'}, catL:{es:'Textilería andina',en:'Andean textiles'}, region:'Chinchero, Cusco',
+      mat:{es:'Lana de alpaca · tintes naturales de cochinilla e índigo',en:'Alpaca wool · natural cochineal & indigo dyes'},
+      blurb:{es:'Cada manto teje la memoria de una comunidad: sus líneas (pallay) narran ríos, montañas y cosechas del Valle Sagrado.',en:'Each mantle weaves a community\u2019s memory: its pallay lines narrate the rivers, mountains and harvests of the Sacred Valley.'},
+      tradition:{es:'En Chinchero, el telar de cintura se hereda de madre a hija desde tiempos del Tahuantinsuyo. Tejer es escribir sin alfabeto: cada iconografía es un código que solo la comunidad sabe leer.',en:'In Chinchero the backstrap loom passes from mother to daughter since the time of the Inca. To weave is to write without an alphabet \u2014 every motif is a code only the community can read.'},
+      technique:{es:'La fibra se hila a mano con la puchka, se tiñe con plantas e insectos y se teje durante semanas sin un solo nudo casual. Los colores nacen de la cochinilla, el índigo y la chilca.',en:'The fibre is hand-spun on a puchka, dyed with plants and insects, and woven over weeks with no casual knot. Its colours are born of cochineal, indigo and chilca.'} },
+    { id:'p2', cat:'tejido', motif:'olas', pal:['#9c2a63','#d56a9a','#F2C14E'], price:'S/ 95', art:'flor',
+      name:{es:'Chullo de Chinchero',en:'Chinchero Chullo'}, catL:{es:'Tejido a palitos',en:'Hand-knitting'}, region:'Chinchero, Cusco',
+      mat:{es:'Lana de alpaca hilada y teñida a mano',en:'Hand-spun, hand-dyed alpaca wool'},
+      blurb:{es:'El gorro andino que abriga las alturas. Sus orejeras y borlas señalan la comunidad y el estado civil de quien lo lleva.',en:'The Andean cap that shelters the highlands. Its earflaps and tassels signal the wearer\u2019s community and marital status.'},
+      tradition:{es:'Tradicionalmente tejido por hombres desde la infancia, el chullo es un rito de paso y un documento de identidad textil.',en:'Traditionally knitted by men from childhood, the chullo is a rite of passage and a woven document of identity.'},
+      technique:{es:'Se teje con cinco agujas en punto fino, combinando hasta diez colores naturales en figuras de aves, lagos y estrellas.',en:'Knitted on five fine needles, combining up to ten natural colours into birds, lakes and stars.'} },
+    { id:'p3', cat:'ceramica', motif:'greca', pal:['#7a3b22','#b56a3d','#EADBC6'], price:'S/ 180', art:'gerardo',
+      name:{es:'Tinaja de Chulucanas',en:'Chulucanas Vessel'}, catL:{es:'Cerámica',en:'Pottery'}, region:'Chulucanas, Piura',
+      mat:{es:'Arcilla local · engobe · ahumado con hoja de mango',en:'Local clay · engobe · mango-leaf smoke firing'},
+      blurb:{es:'El brillo negro sobre el barro claro es la firma de Chulucanas, herencia viva de las culturas Vicús y Tallán.',en:'Glossy black over pale clay is the signature of Chulucanas, a living legacy of the Vicús and Tallán cultures.'},
+      tradition:{es:'Esta cerámica recupera técnicas precolombinas de hace más de mil años, reconocida como denominación de origen del Perú.',en:'This pottery revives pre-Columbian techniques over a thousand years old, now a Peruvian denomination of origin.'},
+      technique:{es:'Se modela con paleta y piedra, se decora en negativo cubriendo zonas con arcilla, y se ahúma con hojas de mango para fijar el negro brillante.',en:'Shaped with paddle and stone, decorated in negative by masking areas with clay, then smoked with mango leaves to fix its glossy black.'} },
+    { id:'p4', cat:'retablo', motif:'rombos', pal:['#a82b27','#d6694f','#F0C84E'], price:'S/ 350', art:'mauro',
+      name:{es:'Retablo Fiesta Andina',en:'Andean Festival Retablo'}, catL:{es:'Retablo ayacuchano',en:'Ayacucho retablo'}, region:'Ayacucho',
+      mat:{es:'Madera · pasta de papa y yeso · anilinas',en:'Wood · potato-and-gypsum paste · aniline paints'},
+      blurb:{es:'Un altar portátil que abre sus puertas a un mundo en miniatura: fiestas, faenas y devociones del pueblo andino.',en:'A portable altar that opens its doors onto a miniature world of festivals, labours and devotions of the Andes.'},
+      tradition:{es:'Nacido de los cajones de San Marcos coloniales, el retablo se volvió crónica social del Perú profundo en manos de maestros ayacuchanos.',en:'Born of colonial San Marcos boxes, the retablo became a social chronicle of rural Peru in the hands of Ayacucho masters.'},
+      technique:{es:'Cada figura se modela a mano en pasta, se pinta con pincel finísimo y se compone en escenas dentro de una caja de vivos colores.',en:'Each figure is hand-modelled in paste, painted with the finest brush and arranged into scenes within a vividly coloured box.'} },
+    { id:'p5', cat:'mate', motif:'olas', pal:['#7c4a1e','#b07d3a','#EAD7A6'], price:'S/ 140', art:'irma',
+      name:{es:'Mate Burilado Narrativo',en:'Narrative Engraved Gourd'}, catL:{es:'Mate burilado',en:'Engraved gourd'}, region:'Cochas, Huancayo',
+      mat:{es:'Calabaza (mate) · buril · pirograbado',en:'Gourd · burin · pyrography'},
+      blurb:{es:'Sobre la cáscara de una calabaza se talla todo un año del valle: la siembra, la cosecha y la fiesta, girando en espiral.',en:'On a gourd\u2019s shell a whole valley year is carved \u2014 sowing, harvest and festival, spiralling around it.'},
+      tradition:{es:'El mate burilado tiene más de 3500 años en el Perú; en Cochas se convirtió en relato campesino que se lee girando la calabaza.',en:'Engraved gourds span 3,500 years in Peru; in Cochas they became a peasant narrative read by turning the gourd.'},
+      technique:{es:'Con un buril se incide el dibujo y se quema con brasa de quinual para lograr los tonos sepias, del crema al marrón profundo.',en:'A burin incises the drawing, then a quinual ember scorches it into sepia tones from cream to deep brown.'} },
+    { id:'p6', cat:'plateria', motif:'greca', pal:['#27514c','#5a8a82','#D2D9D0'], price:'S/ 520', art:'segundo',
+      name:{es:'Filigrana de Cajamarca',en:'Cajamarca Filigree'}, catL:{es:'Platería',en:'Silverwork'}, region:'Cajamarca',
+      mat:{es:'Plata 950 trabajada en hilo',en:'950 silver drawn into thread'},
+      blurb:{es:'Hilos de plata tan finos como un cabello, enrollados en encajes que parecen tejidos antes que forjados.',en:'Silver threads as fine as a hair, coiled into lace that seems woven rather than forged.'},
+      tradition:{es:'La filigrana llegó con la Colonia y echó raíces en Cajamarca, donde se funde con motivos andinos en joyas de fiesta.',en:'Filigree arrived with the colonial era and took root in Cajamarca, fused with Andean motifs into festive jewellery.'},
+      technique:{es:'La plata se estira en hilo, se enrolla con pinzas en espirales diminutas y se suelda pieza por pieza, sin moldes.',en:'Silver is drawn into wire, coiled with tweezers into tiny spirals and soldered piece by piece, without moulds.'} },
+    { id:'p7', cat:'talla', motif:'rombos', pal:['#1d6446','#4f9b6e','#E4B13C'], price:'S/ 260', art:'roldan',
+      name:{es:'Talla Kené del Bosque',en:'Kené Forest Carving'}, catL:{es:'Talla en madera',en:'Woodcarving'}, region:'Pucallpa, Ucayali',
+      mat:{es:'Madera de tornillo · pigmentos naturales shipibo',en:'Tornillo wood · natural Shipibo pigments'},
+      blurb:{es:'El diseño kené del pueblo Shipibo-Konibo cubre la madera: un mapa visual del canto, el río y la visión.',en:'The Shipibo-Konibo kené design covers the wood \u2014 a visual map of song, river and vision.'},
+      tradition:{es:'Para los Shipibo, el kené es un lenguaje sagrado que une diseño, música y medicina; cada trazo es también un canto.',en:'For the Shipibo, kené is a sacred language uniting design, music and medicine; every line is also a song.'},
+      technique:{es:'La pieza se talla en madera blanda y se entinta con cortezas y tierras siguiendo las líneas continuas del kené, sin levantar la mano.',en:'Carved in soft wood and inked with barks and earths, following the continuous kené lines without lifting the hand.'} },
+    { id:'p8', cat:'tejido', motif:'olas', pal:['#9e3320','#d98a2b','#E9D24A'], price:'S/ 230', art:'pedro',
+      name:{es:'Manta de Taquile',en:'Taquile Mantle'}, catL:{es:'Tejido en telar',en:'Loom weaving'}, region:'Isla de Taquile, Puno',
+      mat:{es:'Lana de oveja hilada a mano · telar de cintura',en:'Hand-spun sheep wool · backstrap loom'},
+      blurb:{es:'Tejido frente al lago Titicaca, donde el arte textil fue declarado Patrimonio de la Humanidad por la Unesco.',en:'Woven facing Lake Titicaca, where the textile art was declared a UNESCO Heritage of Humanity.'},
+      tradition:{es:'En Taquile tejen hombres y mujeres por igual desde niños; las prendas comunican comunidad, cargo y estado civil.',en:'On Taquile, men and women weave from childhood; garments communicate community, office and marital status.'},
+      technique:{es:'Se hila a mano, se tiñe con plantas de la isla y se teje en telar de cintura con calendarios agrícolas y aves como guía.',en:'Hand-spun, dyed with island plants and woven on a backstrap loom guided by agricultural calendars and birds.'} }
+  ];
+
+  A = {
+    flor:{ name:'Florencia Quispe Mamani', region:'Chinchero, Cusco', pal:['#22386b','#5d77b0','#E8B23A'], motif:'rombos',
+      role:{es:'Maestra tejedora',en:'Master weaver'},
+      quote:{es:'Cuando tejo, converso con mi abuela. Sus dibujos siguen vivos en mis manos.',en:'When I weave, I talk with my grandmother. Her patterns are still alive in my hands.'},
+      story:{es:'Florencia aprendió a tejer a los siete años, sentada junto a su madre en el telar de cintura. Hoy lidera una asociación de tejedoras en Chinchero que rescata tintes naturales que casi se perdieron con la llegada de la lana sintética.',en:'Florencia learned to weave at seven, beside her mother at the backstrap loom. Today she leads a weavers\u2019 association in Chinchero reviving natural dyes nearly lost to synthetic yarn.'},
+      inspiration:{es:'Su inspiración nace del paisaje del Valle Sagrado: las montañas, los ríos y las chacras que rodean su comunidad terminan convertidos en pallays.',en:'Her inspiration springs from the Sacred Valley landscape \u2014 the mountains, rivers and fields around her community become pallays.'},
+      value:{es:'Cada manto que vende sostiene a tres familias y financia talleres donde las niñas aprenden el oficio. Comprarle es mantener encendido un saber de cinco siglos.',en:'Each mantle she sells supports three families and funds workshops where girls learn the craft. To buy from her keeps a five-century knowledge alight.'} },
+    gerardo:{ name:'Gerardo Chero Sandoval', region:'Chulucanas, Piura', pal:['#7a3b22','#b56a3d','#EADBC6'], motif:'greca',
+      role:{es:'Alfarero',en:'Potter'},
+      quote:{es:'El barro recuerda lo que fuimos. Yo solo le doy forma otra vez.',en:'The clay remembers what we were. I just give it shape again.'},
+      story:{es:'Gerardo es hijo y nieto de alfareros. De joven dejó el barro para buscar trabajo en la ciudad, pero volvió al pueblo decidido a recuperar la técnica del ahumado que sus abuelos casi olvidan.',en:'Gerardo is the son and grandson of potters. As a young man he left clay to find city work, but returned determined to recover the smoke-firing technique his grandparents nearly forgot.'},
+      inspiration:{es:'Las formas de la cerámica Vicús que ve en los museos y las mujeres de su pueblo cargando cántaros son su punto de partida.',en:'The forms of Vicús pottery he sees in museums and the women of his town carrying water jars are his starting point.'},
+      value:{es:'Su taller emplea a seis vecinos y enseña a jóvenes en riesgo. Cada pieza es una denominación de origen que sostiene a todo un pueblo alfarero.',en:'His workshop employs six neighbours and teaches at-risk youth. Each piece is a denomination of origin sustaining a whole potters\u2019 town.'} },
+    mauro:{ name:'Mauro Aguilar Ataucusi', region:'Ayacucho', pal:['#a82b27','#d6694f','#F0C84E'], motif:'rombos',
+      role:{es:'Retablista',en:'Retablo maker'},
+      quote:{es:'En una caja del tamaño de una mano cabe un pueblo entero con sus fiestas y sus penas.',en:'In a box the size of a hand fits an entire village, with its festivals and its sorrows.'},
+      story:{es:'Mauro proviene de una familia de retablistas ayacuchanos. Durante años retrató en sus cajas la vida campesina y también la memoria difícil de su región, convirtiendo el dolor en testimonio.',en:'Mauro comes from a family of Ayacucho retablo makers. For years he portrayed peasant life \u2014 and his region\u2019s difficult memory \u2014 turning pain into testimony.'},
+      inspiration:{es:'Las fiestas patronales, las cosechas y las costumbres del campo andino son el alma de su trabajo.',en:'Patron-saint festivals, harvests and the customs of the Andean countryside are the soul of his work.'},
+      value:{es:'Comprar un retablo es preservar una crónica viva del Perú y dar continuidad a un oficio reconocido como Patrimonio Cultural de la Nación.',en:'Buying a retablo preserves a living chronicle of Peru and continues a craft recognised as Cultural Heritage of the Nation.'} },
+    irma:{ name:'Irma Poma Canchumani', region:'Cochas, Huancayo', pal:['#7c4a1e','#b07d3a','#EAD7A6'], motif:'olas',
+      role:{es:'Buriladora de mates',en:'Gourd engraver'},
+      quote:{es:'Cada mate que burilo es una página de la vida de mi valle.',en:'Every gourd I engrave is a page from the life of my valley.'},
+      story:{es:'Irma pertenece a una saga familiar de buriladores de Cochas. Aprendió a leer las calabazas antes que los libros y hoy lleva el oficio a ferias internacionales sin perder la voz campesina de sus relatos.',en:'Irma belongs to a family lineage of Cochas engravers. She learned to read gourds before books, and now takes the craft to international fairs without losing the peasant voice of her stories.'},
+      inspiration:{es:'Las faenas agrícolas, los carnavales y las leyendas que escuchó de niña giran alrededor de cada mate.',en:'Farm labours, carnivals and the legends she heard as a child spiral around every gourd.'},
+      value:{es:'Su trabajo da ingresos a mujeres de su comunidad y mantiene vivo un arte de más de tres milenios. Cada compra es una historia que sigue contándose.',en:'Her work gives income to women in her community and keeps a 3,000-year-old art alive. Each purchase is a story that keeps being told.'} },
+    segundo:{ name:'Segundo Vásquez Tafur', region:'Cajamarca', pal:['#27514c','#5a8a82','#D2D9D0'], motif:'greca',
+      role:{es:'Maestro filigranista',en:'Filigree silversmith'},
+      quote:{es:'La paciencia es mi herramienta más fina; la plata solo obedece a quien sabe esperar.',en:'Patience is my finest tool; silver obeys only those who know how to wait.'},
+      story:{es:'Segundo empezó como aprendiz a los catorce años, barriendo el taller a cambio de mirar trabajar al maestro. Cuarenta años después dirige su propio taller y forma a la siguiente generación de plateros.',en:'Segundo began as an apprentice at fourteen, sweeping the workshop in exchange for watching the master work. Forty years on he runs his own workshop and trains the next generation.'},
+      inspiration:{es:'Los encajes de las polleras de fiesta y las formas de la naturaleza cajamarquina guían sus diseños.',en:'The lace of festival skirts and the forms of Cajamarca\u2019s nature guide his designs.'},
+      value:{es:'En un mundo de joyería industrial, Segundo defiende un oficio hecho a mano hilo por hilo. Cada pieza sostiene su taller y la enseñanza del arte.',en:'In a world of mass jewellery, Segundo defends a craft made by hand, thread by thread. Each piece sustains his workshop and the teaching of the art.'} },
+    roldan:{ name:'Roldán Pinedo \u2014 Shoyan Sheca', region:'Pueblo Shipibo, Ucayali', pal:['#1d6446','#4f9b6e','#E4B13C'], motif:'rombos',
+      role:{es:'Artista shipibo',en:'Shipibo artist'},
+      quote:{es:'El kené no se inventa: se recibe en visión y se devuelve con las manos.',en:'Kené is not invented: it is received in vision and returned through the hands.'},
+      story:{es:'Roldán creció en una comunidad Shipibo-Konibo a orillas del Ucayali, escuchando los cantos de las mujeres que diseñan el kené. Hoy traduce ese lenguaje ancestral a la madera para que el mundo conozca la cosmovisión amazónica.',en:'Roldán grew up in a Shipibo-Konibo community on the Ucayali, hearing the songs of the women who design kené. Today he translates that ancestral language into wood so the world may know the Amazonian worldview.'},
+      inspiration:{es:'El río, las plantas maestras y los diseños que, dice, aparecen en visión durante las ceremonias guían cada trazo.',en:'The river, the master plants and the designs that, he says, appear in vision during ceremonies guide every line.'},
+      value:{es:'Su arte protege el conocimiento de un pueblo amenazado por la deforestación. Comprarle es defender la Amazonía y su gente.',en:'His art protects the knowledge of a people threatened by deforestation. To buy from him is to defend the Amazon and its people.'} },
+    pedro:{ name:'Pedro Huatta Mamani', region:'Isla de Taquile, Puno', pal:['#9e3320','#d98a2b','#E9D24A'], motif:'olas',
+      role:{es:'Maestro tejedor',en:'Master weaver'},
+      quote:{es:'En Taquile el hombre que no sabe tejer aún no es un hombre completo.',en:'On Taquile, a man who cannot weave is not yet a complete man.'},
+      story:{es:'Pedro nació en la isla de Taquile, en pleno lago Titicaca, donde aprendió a tejer su primer chullo a los ocho años. Forma parte de la comunidad que logró que su arte textil fuera reconocido por la Unesco.',en:'Pedro was born on Taquile Island, in Lake Titicaca, where he wove his first chullo at eight. He belongs to the community whose textile art earned UNESCO recognition.'},
+      inspiration:{es:'El lago, las estrellas del altiplano y el calendario agrícola de la isla se entretejen en sus mantas y fajas.',en:'The lake, the highland stars and the island\u2019s farming calendar are interwoven into his mantles and belts.'},
+      value:{es:'En Taquile el textil es de toda la comunidad: las ventas se reparten con justicia. Cada compra sostiene una economía colectiva única en el Perú.',en:'On Taquile, weaving belongs to the whole community: sales are shared fairly. Each purchase sustains a collective economy unique in Peru.'} }
+  };
+
+  UI = {
+    navCat:{es:'Catálogo',en:'Catalogue'}, navAbout:{es:'Nuestra raíz',en:'Our roots'},
+    kicker:{es:'Artesanía viva del Perú',en:'Living craft of Peru'},
+    heroTitle:{es:'Cada pieza guarda una raíz.',en:'Every piece holds a root.'},
+    heroBody:{es:'Raíces Vivas reúne el trabajo de artesanas y artesanos que convierten fibra, arcilla y madera en memoria. No vendemos objetos: te conectamos con la mano que los hace.',en:'Raíces Vivas gathers the work of artisans who turn fibre, clay and wood into memory. We don\u2019t sell objects \u2014 we connect you with the hands that make them.'},
+    heroCta:{es:'Explorar el catálogo',en:'Explore the catalogue'},
+    heroChipK:{es:'Regiones del Perú',en:'Regions of Peru'}, heroChipV:{es:'tradiciones',en:'traditions'},
+    missionK:{es:'Por qué existimos',en:'Why we exist'},
+    missionT:{es:'Comprar una artesanía es sostener una tradición.',en:'To buy a craft is to sustain a tradition.'},
+    missionB:{es:'Detrás de cada textil, cerámica o tallado hay una familia, una región y una técnica que se resiste a desaparecer. Aquí cada consulta llega directo al artesano, sin intermediarios ni carrito de por medio.',en:'Behind every textile, ceramic or carving there is a family, a region and a technique that refuses to vanish. Here every enquiry reaches the artisan directly \u2014 no middlemen, no shopping cart.'},
+    m1:{es:'Pago justo al artesano',en:'Fair pay to the artisan'}, m2:{es:'Técnicas en peligro, vivas',en:'Endangered techniques, alive'}, m3:{es:'Contacto directo y humano',en:'Direct, human contact'},
+    gridK:{es:'El catálogo',en:'The catalogue'}, gridT:{es:'Piezas con historia',en:'Pieces with a story'},
+    gridB:{es:'Filtra por oficio y descubre de qué rincón del Perú viene cada una.',en:'Filter by craft and discover which corner of Peru each comes from.'},
+    filterAll:{es:'Todas',en:'All'}, cardCta:{es:'Ver historia',en:'View story'},
+    priceRef:{es:'Precio referencial',en:'Reference price'},
+    back:{es:'Volver al catálogo',en:'Back to catalogue'}, backPiece:{es:'Volver',en:'Back'},
+    lblRegion:{es:'Región de origen',en:'Region of origin'}, lblMat:{es:'Materiales',en:'Materials'},
+    secTradition:{es:'La tradición',en:'The tradition'}, secTechnique:{es:'La técnica',en:'The technique'},
+    secInspiration:{es:'Su inspiración',en:'Their inspiration'}, secValue:{es:'El valor de su trabajo',en:'The value of their work'},
+    aStory:{es:'Su historia',en:'Their story'},
+    meetK:{es:'Conoce al artesano',en:'Meet the artisan'}, meetCta:{es:'Ver perfil completo',en:'View full profile'},
+    ctaTitle:{es:'¿Te interesa esta pieza?',en:'Interested in this piece?'},
+    contactNote:{es:'Escríbele directo al artesano. Sin carrito, sin intermediarios.',en:'Message the artisan directly. No cart, no middlemen.'},
+    contact:{es:'Consultar por WhatsApp',en:'Ask via WhatsApp'},
+    contactArtisan:{es:'Escribir al artesano',en:'Message the artisan'},
+    swatchNote:{es:'Paleta de tintes de la pieza',en:'Dye palette of the piece'},
+    aProducts:{es:'Piezas de este taller',en:'Pieces from this workshop'},
+    footerT:{es:'Cuando eliges hecho a mano, eliges que la historia continúe.',en:'When you choose handmade, you choose to let the story continue.'},
+    footerB:{es:'Raíces Vivas · Artesanía peruana con identidad',en:'Raíces Vivas · Peruvian craft with identity'}
+  };
+
+  go(view, extra){ this.setState(Object.assign({view:view}, extra||{})); if(typeof window!=='undefined') window.scrollTo({top:0,behavior:'instant'}); }
+  goHome = () => this.go('home');
+  scrollTo(id){ if(typeof document==='undefined')return; const el=document.getElementById(id); if(el) window.scrollTo({top: el.getBoundingClientRect().top + window.pageYOffset - 70, behavior:'smooth'}); }
+
+  renderVals(){
+    const L = this.state.lang || this.props.defaultLang || 'es';
+    const tr = o => (o && typeof o==='object' && 'es' in o) ? (o[L] || o.es) : o;
+    const num = String(this.props.whatsappNumber || '51963936718').replace(/[^0-9]/g,'');
+    const accent = this.props.primary || '#C0362C';
+    const self = this;
+
+    const t = {}; Object.keys(this.UI).forEach(k => t[k] = tr(this.UI[k]));
+
+    const imgStyle = (pal, motif, ar) => ({ position:'relative', aspectRatio: ar||'4 / 5', backgroundColor: pal[0], backgroundImage: self.motif(motif, pal), backgroundSize:'58px 58px', borderRadius:'12px' });
+    const portrait = (pal, motif) => ({ aspectRatio:'1 / 1', backgroundColor: pal[0], backgroundImage: self.motif(motif, pal), backgroundSize:'52px 52px', borderRadius:'14px', width:'76px', height:'76px', flex:'none', boxShadow:'0 8px 20px -10px rgba(0,0,0,0.4)' });
+
+    const waProduct = p => {
+      const ar = this.A[p.art];
+      const msg = L==='es'
+        ? 'Hola Raíces Vivas 👋 Vi la pieza «'+tr(p.name)+'» de '+ar.name+' ('+p.region+') en el catálogo y me gustaría recibir más información. ¡Gracias!'
+        : 'Hi Raíces Vivas 👋 I saw "'+tr(p.name)+'" by '+ar.name+' ('+p.region+') in your catalogue and would love more information. Thank you!';
+      return 'https://wa.me/'+num+'?text='+encodeURIComponent(msg);
+    };
+
+    const gridItem = p => ({
+      name: tr(p.name), cat: tr(p.catL), region: p.region, price: p.price, blurb: tr(p.blurb),
+      imgStyle: imgStyle(p.pal, p.motif),
+      open: () => self.go('product', {pid:p.id})
+    });
+
+    // chips
+    const order = ['textil','tejido','ceramica','retablo','mate','plateria','talla'];
+    const labels = { textil:{es:'Textilería',en:'Textiles'}, tejido:{es:'Tejido',en:'Weaving'}, ceramica:{es:'Cerámica',en:'Pottery'}, retablo:{es:'Retablo',en:'Retablo'}, mate:{es:'Mate burilado',en:'Engraved gourd'}, plateria:{es:'Platería',en:'Silverwork'}, talla:{es:'Talla en madera',en:'Woodcarving'} };
+    const present = order.filter(k => this.P.some(p=>p.cat===k));
+    const chipBase = active => 'font-family:inherit;cursor:pointer;font-size:13.5px;font-weight:700;padding:9px 16px;border-radius:999px;transition:all .2s;border:1px solid '+(active?'var(--accent,#C0362C)':'rgba(42,26,18,0.16)')+';background:'+(active?'var(--accent,#C0362C)':'transparent')+';color:'+(active?'#fff':'#5A4636');
+    const chips = [{key:'all',label:t.filterAll}].concat(present.map(k=>({key:k,label:tr(labels[k])}))).map(c=>({
+      label:c.label, onClick:()=>self.setState({filter:c.key}), style: chipBase(this.state.filter===c.key)
+    }));
+
+    const filtered = this.state.filter==='all' ? this.P : this.P.filter(p=>p.cat===this.state.filter);
+    const products = filtered.map(gridItem);
+
+    // product detail
+    const pd = this.P.find(p=>p.id===this.state.pid) || this.P[0];
+    const ar = this.A[pd.art];
+    const product = {
+      name: tr(pd.name), cat: tr(pd.catL), region: pd.region, price: pd.price,
+      materials: tr(pd.mat), blurb: tr(pd.blurb), tradition: tr(pd.tradition), technique: tr(pd.technique),
+      imgStyle: Object.assign(imgStyle(pd.pal, pd.motif, '4 / 5'), {backgroundSize:'90px 90px', boxShadow:'0 24px 50px -22px rgba(42,26,18,0.45)', border:'6px solid #fff'}),
+      swatch1: { width:'46px', height:'46px', borderRadius:'10px', background: pd.pal[0], border:'2px solid #fff', boxShadow:'0 4px 10px -4px rgba(0,0,0,0.3)' },
+      swatch2: { width:'46px', height:'46px', borderRadius:'10px', background: pd.pal[1], border:'2px solid #fff', boxShadow:'0 4px 10px -4px rgba(0,0,0,0.3)' },
+      wa: waProduct(pd),
+      artisanName: ar.name, artisanRole: tr(ar.role), artisanRegion: ar.region,
+      artisanIntro: tr(ar.story).split('. ')[0] + '.',
+      artisanImg: Object.assign(portrait(ar.pal, ar.motif), {width:'92px', height:'92px'}),
+      openArtisan: () => self.go('artisan', {aid:pd.art})
+    };
+
+    // artisan
+    const aid = this.state.aid || pd.art;
+    const a = this.A[aid] || ar;
+    const waArtisan = (() => {
+      const msg = L==='es'
+        ? 'Hola Raíces Vivas 👋 Me gustaría conocer más sobre el trabajo de '+a.name+', '+tr(a.role).toLowerCase()+' de '+a.region+'.'
+        : 'Hi Raíces Vivas 👋 I\u2019d love to know more about the work of '+a.name+', '+tr(a.role).toLowerCase()+' from '+a.region+'.';
+      return 'https://wa.me/'+num+'?text='+encodeURIComponent(msg);
+    })();
+    const artisan = {
+      name: a.name, region: a.region, role: tr(a.role), quote: tr(a.quote),
+      story: tr(a.story), inspiration: tr(a.inspiration), value: tr(a.value),
+      img: Object.assign(imgStyle(a.pal, a.motif, '1 / 1'), {backgroundSize:'80px 80px', border:'7px solid #fff', boxShadow:'0 24px 50px -22px rgba(42,26,18,0.4)'}),
+      wa: waArtisan,
+      products: this.P.filter(p=>p.art===aid).map(gridItem)
+    };
+
+    const langBtn = on => 'font-family:inherit;cursor:pointer;border:none;padding:7px 12px;font-size:12px;font-weight:800;letter-spacing:0.5px;background:'+(on?'var(--accent,#C0362C)':'transparent')+';color:'+(on?'#fff':'#7A6A5C');
+
+    return {
+      accentVar: { display:'contents', '--accent': accent, '--weaveBg': this.motif('rombos', ['#FBF4E9','#C9A878','#9A6A4A']), '--heroSwatch': this.motif('rombos', ['#22386b','#5d77b0','#E8B23A']) },
+      t,
+      isHome: this.state.view==='home', isProduct: this.state.view==='product', isArtisan: this.state.view==='artisan',
+      goHome: this.goHome,
+      scrollToCat: () => self.scrollTo('rv-cat'),
+      scrollMission: () => { if(this.state.view!=='home'){ self.go('home'); setTimeout(()=>self.scrollTo('rv-mission'),60);} else self.scrollTo('rv-mission'); },
+      chips, products,
+      product, artisan,
+      artisanBack: () => self.go('product', {pid: this.state.pid}),
+      langEs: () => self.setState({lang:'es'}), langEn: () => self.setState({lang:'en'}),
+      esBtn: langBtn(L==='es'), enBtn: langBtn(L==='en')
+    };
+  }
+}
+</script>
+</body>
+</html>
